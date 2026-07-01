@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.zip
+
+# Never commit secrets — tokens, client secrets, OAuth credentials (per KCE AI Policy).
+.env
+.env.*
+*credentials*
+*secret*
+*.pem
+*.pfx
+*.p12
+*.key

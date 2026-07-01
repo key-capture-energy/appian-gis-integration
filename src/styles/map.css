@@ -1,0 +1,17 @@
+/* Appian sizes the component iframe; fill it completely.
+ * The ArcGIS theme is linked in index.html from the copied SDK assets
+ * (./assets/esri/themes/light/main.css) — no CDN dependency. */
+
+html,
+body,
+#map-container {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* A sensible minimum so the map is usable even in a small Appian card. */
+#map-container {
+  min-height: 400px;
+}

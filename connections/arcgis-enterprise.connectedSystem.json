@@ -1,0 +1,30 @@
+{
+  "$comment": [
+    "Template for the Appian Connected System that authenticates to KCE's cloud-hosted",
+    "ArcGIS Enterprise portal. This is the SECURE source of the access token the",
+    "component consumes (token parameter). Configure this in Appian Designer:",
+    "  Build > Connected Systems > New > HTTP, then choose OAuth 2.0.",
+    "No WebMap is referenced here — this object only establishes the connection.",
+    "Replace every <PLACEHOLDER>. Do NOT commit real client secrets; store them in",
+    "Appian's encrypted Connected System fields or a secrets store."
+  ],
+  "name": "ArcGIS Enterprise - KCE GIS Portal",
+  "type": "HTTP",
+  "baseUrl": "https://<PORTAL_HOST>/portal/sharing/rest",
+  "authentication": {
+    "type": "OAUTH_2_0_CLIENT_CREDENTIALS",
+    "tokenRequestEndpoint": "https://<PORTAL_HOST>/portal/sharing/rest/oauth2/token",
+    "clientId": "<OAUTH_APP_CLIENT_ID>",
+    "clientSecret": "<STORED_IN_APPIAN_ENCRYPTED_FIELD>",
+    "scope": "",
+    "requestBodyParameters": {
+      "f": "json"
+    },
+    "$comment": "ArcGIS returns { access_token, expires_in }. Appian caches and refreshes it."
+  },
+  "notes": [
+    "Register the OAuth app on the portal: Portal > Settings > Security, or via the",
+    "Sharing API /oauth2/registerApp, with app type 'Server' (client credentials).",
+    "Grant the app/user the minimum item-access privileges needed to read WebMaps."
+  ]
+}

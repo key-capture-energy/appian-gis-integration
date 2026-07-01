@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Appian Component Plugin manifest (UI SDK).
+
+  Declares one interactive component (rule-name: arcgisEnterpriseMapDisplayField).
+
+  Friendly names/descriptions for the component and its parameters are NOT declared here
+  (label/description are not valid manifest attributes) — they live in the
+  internationalization bundle:
+    arcgisEnterpriseMapDisplayField/v1/arcgisEnterpriseMapDisplayField_en_US.properties
+
+  Connection model: the component connects to a configurable ArcGIS Enterprise portal via
+  the portalUrl/token/appId parameters; itemId (the WebMap) is optional so no specific map
+  is linked at the plugin level.
+-->
+<appian-component-plugin
+    name="KCE ArcGIS Enterprise Maps"
+    key="com.keycaptureenergy.maps">
+
+  <plugin-info>
+    <description>Exposes maps from KCE's cloud-hosted ArcGIS Enterprise portal as interactive Appian components.</description>
+    <vendor name="Key Capture Energy" url="https://www.keycaptureenergy.com" />
+    <support supported="false" />
+    <version>1.0.0</version>
+  </plugin-info>
+
+  <component
+      rule-name="arcgisEnterpriseMapDisplayField"
+      version="1.0.0"
+      icon-name="map-o">
+
+    <!-- ============== CONNECTION PARAMETERS (no map bound) ============== -->
+    <parameter name="portalUrl" type="Text" category="input-only" required="true" />
+    <parameter name="token" type="Text" category="input-only" />
+    <parameter name="appId" type="Text" category="input-only" />
+
+    <!-- ============== MAP BINDING (optional, unbound by default) ============== -->
+    <parameter name="itemId" type="Text" category="input-only" />
+    <parameter name="center" type="Text" category="input-only" />
+    <parameter name="zoom" type="Integer" category="input-only" />
+    <parameter name="basemap" type="Text" category="input-only" />
+
+    <!-- ============== INTERACTIVE OUTPUTS (component -> Appian) ============== -->
+    <parameter name="selectedFeature" type="Text" category="input-output" />
+    <parameter name="viewExtent" type="Text" category="input-output" />
+    <parameter name="connectionStatus" type="Text" category="event" />
+
+    <html-entry-point>index.html</html-entry-point>
+  </component>
+
+</appian-component-plugin>

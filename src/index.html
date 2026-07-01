@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArcGIS Enterprise Map</title>
+
+    <!--
+      ArcGIS theme, served from the SDK assets we copy to ./assets (see webpack.config.js
+      CopyWebpackPlugin + esriConfig.assetsPath). No CDN dependency, version-locked to the
+      bundled @arcgis/core, and its relative font/icon URLs resolve within the copied tree.
+    -->
+    <link rel="stylesheet" href="./assets/esri/themes/light/main.css" />
+
+    <!--
+      Appian injects its component client library at this URI when the component is
+      hosted inside the platform. Locally (npm run serve) the request 404s harmlessly
+      and src/appian/bridge.js falls back to dev values. webpack's HtmlWebpackPlugin
+      injects the bundled <script> for index.js automatically.
+    -->
+    <script src="APPIAN_JS_SDK_URI"></script>
+  </head>
+  <body>
+    <div id="map-container"></div>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "$comment": [
+    "Template for the Appian Integration that retrieves an ArcGIS Enterprise access",
+    "token via the Connected System above. Its output feeds the component's `token`",
+    "parameter. Build in Appian Designer: Build > Integrations > New, bound to the",
+    "'ArcGIS Enterprise - KCE GIS Portal' connected system.",
+    "Because client-credentials auth is handled by the connected system, this call can",
+    "simply hit the portal /self endpoint to validate the connection and force token",
+    "minting; the token is then exposed to rules via the connected system context."
+  ],
+  "name": "GIS_getArcGisToken",
+  "connectedSystem": "ArcGIS Enterprise - KCE GIS Portal",
+  "request": {
+    "method": "GET",
+    "relativePath": "/portal/sharing/rest/portals/self",
+    "queryParameters": {
+      "f": "json"
+    }
+  },
+  "outputs": {
+    "$comment": "Map the token Appian obtained for the connected system to a rule output.",
+    "accessToken": "=fn!flatten(...)  /* set in Designer: connected system provides the bearer token */",
+    "portalUrl": "https://<PORTAL_HOST>/portal"
+  }
+}
