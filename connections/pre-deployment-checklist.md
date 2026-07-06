@@ -79,6 +79,9 @@ supplies a token server-side:
 ## 4. Package & deploy the plugin (Tier 3 — deploy is approval-gated)
 
 - [ ] `npm run build && npm run package` → `appian-gis-poc-<version>.zip`.
+- [ ] `npm run validate` passes — offline check of the zip against Appian's manifest/package
+      rules (same class of checks the Admin Console upload runs). Do this **before**
+      submitting the zip to Appian for approval.
 - [ ] Reviewed & understood (AI-assisted code still requires human review before merge/deploy).
 - [ ] Upload via **Appian Admin Console → Plug-ins** (or drop into
       `<APPIAN_HOME>/_admin/plugins/` on self-managed), per your change process.

@@ -4,9 +4,18 @@
 
   Declares one interactive component (rule-name: arcgisEnterpriseMapDisplayField).
 
-  Friendly names/descriptions for the component and its parameters are NOT declared here
-  (label/description are not valid manifest attributes) — they live in the
-  internationalization bundle:
+  IMPORTANT — schema shape (see Appian's official samples,
+  github.com/appian/integration-sdk-examples "Component Plug-in (CP) Examples"):
+  Appian's manifest parser reads component fields and each <parameter> as CHILD
+  ELEMENTS, not attributes. Writing them as attributes
+  (<parameter name="..." type="..." category="..."/>) makes the parser fail to bind
+  the component and it reports "A rule-name must be specified" on deploy.
+
+  Also required per the samples: <sdk-version> is mandatory on every <component>.
+  event-category parameters carry no <type> (they are write-only triggers).
+
+  Friendly names/descriptions for the component and its parameters are NOT declared here;
+  they live in the internationalization bundle:
     arcgisEnterpriseMapDisplayField/v1/arcgisEnterpriseMapDisplayField_en_US.properties
 
   Connection model: the component connects to a configurable ArcGIS Enterprise portal via
@@ -21,31 +30,71 @@
     <description>Exposes maps from KCE's cloud-hosted ArcGIS Enterprise portal as interactive Appian components.</description>
     <vendor name="Key Capture Energy" url="https://www.keycaptureenergy.com" />
     <support supported="false" />
-    <version>1.0.0</version>
+    <version>1.0.1</version>
   </plugin-info>
 
-  <component
-      rule-name="arcgisEnterpriseMapDisplayField"
-      version="1.0.0"
-      icon-name="map-o">
+  <component rule-name="arcgisEnterpriseMapDisplayField" version="1.0.1">
+    <sdk-version>2.0.0</sdk-version>
+    <icon-name>map-o</icon-name>
 
     <!-- ============== CONNECTION PARAMETERS (no map bound) ============== -->
-    <parameter name="portalUrl" type="Text" category="input-only" required="true" />
-    <parameter name="token" type="Text" category="input-only" />
-    <parameter name="appId" type="Text" category="input-only" />
+    <parameter>
+      <name>portalUrl</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
+    <parameter>
+      <name>token</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
+    <parameter>
+      <name>appId</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
 
     <!-- ============== MAP BINDING (optional, unbound by default) ============== -->
-    <parameter name="itemId" type="Text" category="input-only" />
-    <parameter name="center" type="Text" category="input-only" />
-    <parameter name="zoom" type="Integer" category="input-only" />
-    <parameter name="basemap" type="Text" category="input-only" />
+    <parameter>
+      <name>itemId</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
+    <parameter>
+      <name>center</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
+    <parameter>
+      <name>zoom</name>
+      <category>input-only</category>
+      <type>Integer</type>
+    </parameter>
+    <parameter>
+      <name>basemap</name>
+      <category>input-only</category>
+      <type>Text</type>
+    </parameter>
 
     <!-- ============== INTERACTIVE OUTPUTS (component -> Appian) ============== -->
-    <parameter name="selectedFeature" type="Text" category="input-output" />
-    <parameter name="viewExtent" type="Text" category="input-output" />
-    <parameter name="connectionStatus" type="Text" category="event" />
+    <parameter>
+      <name>selectedFeature</name>
+      <category>input-output</category>
+      <type>Text</type>
+    </parameter>
+    <parameter>
+      <name>viewExtent</name>
+      <category>input-output</category>
+      <type>Text</type>
+    </parameter>
+    <!-- write-only status trigger: event params take no <type> -->
+    <parameter>
+      <name>connectionStatus</name>
+      <category>event</category>
+    </parameter>
 
     <html-entry-point>index.html</html-entry-point>
+    <supported-user-agents>chrome firefox edge safari mobile</supported-user-agents>
   </component>
 
 </appian-component-plugin>

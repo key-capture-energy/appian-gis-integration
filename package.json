@@ -1,6 +1,6 @@
 {
   "name": "appian-gis-poc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Appian Component Plugin (UI SDK) that ports the ArcGIS Maps SDK for JavaScript into Appian, exposing WebMaps from KCE's cloud-hosted ArcGIS Enterprise portal as an interactive component. The portal connection is configurable; no specific map is hard-linked.",
   "license": "UNLICENSED",
@@ -9,6 +9,7 @@
     "dev": "webpack --mode development --watch",
     "serve": "webpack serve --mode development",
     "package": "node scripts/package.js",
+    "validate": "node scripts/validate-plugin.js",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {

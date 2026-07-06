@@ -74,8 +74,14 @@ There are two layers, both map-agnostic:
 npm install          # install dependencies (run yourself; not done by the scaffold)
 npm run serve        # local dev server at http://localhost:8080 (uses dev-fallback values)
 npm run build        # bundle into dist/
-npm run package      # produce appian-gis-poc-1.0.0.zip (deployable plugin)
+npm run package      # produce appian-gis-poc-1.0.1.zip (deployable plugin)
+npm run validate     # offline structural check of the zip against Appian's package/manifest rules
 ```
+
+`npm run validate` replicates the checks Appian's deployer runs at upload time (manifest
+schema shape, zip layout, i18n bundle) so packaging mistakes are caught **before**
+submitting the plugin for approval — the "A rule-name must be specified" deploy error was
+this class of defect. It also accepts `--dir dist` or `--manifest <file>`.
 
 ### Local dev without Appian
 
